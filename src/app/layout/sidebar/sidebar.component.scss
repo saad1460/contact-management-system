@@ -1,0 +1,116 @@
+// Sidebar navigation
+// Fixed width on desktop, hidden on mobile (hamburger menu would be added
+// in a full implementation — skipped here for scope reasons).
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  height: 100vh;
+  background: #1e1b4b;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+
+  // On mobile, collapse to icon-only sidebar
+  @media (max-width: 640px) {
+    width: 56px;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 16px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+  }
+
+  &__nav {
+    list-style: none;
+    margin: 0;
+    padding: 12px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__footer {
+    padding: 10px 10px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.12s ease, color 0.12s ease;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+
+    &:hover:not(&--disabled) {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    &--active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+
+      .nav-icon {
+        color: #a5b4fc;
+      }
+    }
+
+    &--disabled {
+      cursor: default;
+      opacity: 0.4;
+    }
+  }
+}
+
+// Brand
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background: #4f46e5;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+// Nav icons
+.nav-icon {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+// Nav labels — hide on mobile (icon-only)
+.nav-label {
+  @media (max-width: 640px) {
+    display: none;
+  }
+}

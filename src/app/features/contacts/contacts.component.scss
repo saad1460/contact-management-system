@@ -1,0 +1,72 @@
+// Contacts page — Figma layout
+// Two white panels side by side on a light grey background
+
+.contacts-page {
+  display: flex;
+  height: 100%;
+  background: #f0f0f0;
+  padding: 20px;
+  gap: 0;
+  box-sizing: border-box;
+
+  &__list-panel {
+    width: 440px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 12px 0 0 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  &__divider {
+    width: 1px;
+    background: #e8e8e8;
+    flex-shrink: 0;
+  }
+
+  &__detail-panel {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 0 12px 12px 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  // Tablet
+  @media (max-width: 1024px) {
+    padding: 12px;
+
+    &__list-panel {
+      width: 360px;
+    }
+  }
+
+  // Mobile — stack vertically
+  @media (max-width: 640px) {
+    flex-direction: column;
+    padding: 0;
+    background: #ffffff;
+    height: auto;
+    min-height: 100vh;
+
+    &__list-panel {
+      width: 100%;
+      border-radius: 0;
+      max-height: 45vh;
+    }
+
+    &__divider {
+      width: 100%;
+      height: 1px;
+    }
+
+    &__detail-panel {
+      border-radius: 0;
+      min-height: 55vh;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+<!-- Contacts Page — Figma master-detail layout -->
+<div class="contacts-page">
+
+  <!-- Left panel: contact list -->
+  <div class="contacts-page__list-panel">
+    <app-contact-list
+      (contactSelected)="onContactSelected($event)"
+    ></app-contact-list>
+  </div>
+
+  <!-- Vertical divider -->
+  <div class="contacts-page__divider" aria-hidden="true"></div>
+
+  <!-- Right panel: contact details -->
+  <div class="contacts-page__detail-panel">
+    <app-contact-details
+      [contact]="selectedContact"
+    ></app-contact-details>
+  </div>
+
+</div>

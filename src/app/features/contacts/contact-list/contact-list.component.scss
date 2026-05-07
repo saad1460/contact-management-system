@@ -1,0 +1,341 @@
+// Contact List Panel — Figma design
+// Clean white panel, no dark sidebar
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  overflow: hidden;
+
+  // ── Header ──────────────────────────────────────────────────────────────
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 20px 16px;
+    flex-shrink: 0;
+  }
+
+  // ── Search ──────────────────────────────────────────────────────────────
+  &__search {
+    padding: 0 20px 8px;
+    flex-shrink: 0;
+  }
+
+  // ── States ──────────────────────────────────────────────────────────────
+  &__error {
+    padding: 24px 20px;
+    text-align: center;
+    color: #ef4444;
+    font-size: 14px;
+
+    p { margin: 0 0 12px; }
+  }
+
+  &__empty {
+    padding: 48px 20px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+  }
+
+  // ── List ────────────────────────────────────────────────────────────────
+  &__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    flex: 1;
+
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 4px; }
+  }
+}
+
+// ── Header elements ─────────────────────────────────────────────────────────
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+  padding: 0;
+
+  &:hover:not(:disabled) {
+    background: #f3f4f6;
+    color: #374151;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  &--border {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    color: #374151;
+
+    &:hover:not(:disabled) {
+      background: #f9fafb;
+      border-color: #d1d5db;
+    }
+  }
+}
+
+// ── Search ───────────────────────────────────────────────────────────────────
+
+.search-label {
+  font-size: 11px;
+  color: #9ca3af;
+  margin: 0 0 6px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 8px;
+  gap: 8px;
+  transition: border-color 0.15s ease;
+
+  &:focus-within {
+    border-color: #6c63ff;
+  }
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1a1a2e;
+  background: transparent;
+  padding: 0;
+
+  &::placeholder {
+    color: #9ca3af;
+    font-size: 13px;
+  }
+
+  &::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+}
+
+.search-btn {
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  &:hover {
+    color: #6c63ff;
+  }
+}
+
+// ── Contact row ──────────────────────────────────────────────────────────────
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+  outline: none;
+  border-bottom: 1px solid #f5f5f5;
+  position: relative;
+
+  &:hover {
+    background: #fafafa;
+
+    .contact-item__actions {
+      opacity: 1;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #6c63ff;
+    outline-offset: -2px;
+  }
+
+  &--active {
+    background: #f0eeff;
+
+    .contact-item__name {
+      color: #6c63ff;
+    }
+
+    .contact-item__actions {
+      opacity: 1;
+    }
+
+    .action-btn {
+      color: #6c63ff;
+    }
+  }
+
+  // ── Avatar wrapper (with status dot) ──────────────────────────────────
+  &__avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  &__avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e8e4ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // ── Text ──────────────────────────────────────────────────────────────
+  &__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a2e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.1s ease;
+  }
+
+  &__role {
+    font-size: 12px;
+    color: #6c63ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 400;
+  }
+
+  // ── Action icons ──────────────────────────────────────────────────────
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+    flex-shrink: 0;
+  }
+}
+
+// Avatar image
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Initials fallback
+.avatar-initials {
+  font-size: 14px;
+  font-weight: 700;
+  color: #6c63ff;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+// Status dot
+.status-dot {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #d1d5db; // default: grey (inactive)
+
+  &--active {
+    background: #22c55e; // green
+  }
+
+  &--lead {
+    background: #f59e0b; // amber
+  }
+}
+
+// Action buttons
+.action-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: background 0.1s ease, color 0.1s ease;
+  padding: 0;
+
+  &:hover {
+    background: #ede9fe;
+    color: #6c63ff;
+  }
+}
+
+// Retry button
+.btn-retry {
+  padding: 6px 16px;
+  background: #6c63ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover { background: #5a52d5; }
+}

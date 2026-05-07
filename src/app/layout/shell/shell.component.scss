@@ -1,0 +1,12 @@
+.app-shell {
+  height: 100vh;
+  overflow: hidden;
+  background: #f5f5f5;
+
+  &__content {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+}

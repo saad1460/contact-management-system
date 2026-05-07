@@ -1,0 +1,239 @@
+{
+  "contacts": [
+    {
+      "id": "1",
+      "firstName": "Sarah",
+      "lastName": "Mitchell",
+      "phone": "+1 (312) 555-0192",
+      "company": "Horizon Tech Solutions",
+      "status": "active",
+      "avatar": "https://i.pravatar.cc/150?img=47",
+      "createdAt": "2024-03-12T09:15:00.000Z",
+      "address": {
+        "street": "742 Evergreen Terrace",
+        "city": "Chicago",
+        "state": "IL",
+        "zipCode": "60601",
+        "country": "USA"
+      },
+      "socialLinks": {
+        "linkedin": "https://linkedin.com/in/sarahmitchell",
+        "twitter": "https://twitter.com/sarahmitchell",
+        "facebook": "https://facebook.com/sarah.mitchell"
+      }
+    },
+    {
+      "id": "2",
+      "firstName": "James",
+      "lastName": "Okafor",
+      "phone": "+1 (415) 555-0847",
+      "company": "BluePeak Ventures",
+      "status": "lead",
+      "avatar": "https://i.pravatar.cc/150?img=12",
+      "createdAt": "2024-04-05T14:30:00.000Z",
+      "address": {
+        "street": "1600 Amphitheatre Pkwy",
+        "city": "San Francisco",
+        "state": "CA",
+        "zipCode": "94105",
+        "country": "USA"
+      },
+      "socialLinks": {
+        "linkedin": "https://linkedin.com/in/jamesokafor",
+        "twitter": "https://twitter.com/jamesokafor"
+      }
+    },
+    {
+      "id": "3",
+      "firstName": "Priya",
+      "lastName": "Nair",
+      "phone": "+1 (646) 555-0374",
+      "company": "Nexus Analytics",
+      "status": "active",
+      "avatar": "https://i.pravatar.cc/150?img=32",
+      "createdAt": "2024-01-20T11:00:00.000Z",
+      "address": {
+        "street": "350 Fifth Avenue",
+        "city": "New York",
+        "state": "NY",
+        "zipCode": "10118",
+        "country": "USA"
+      },
+      "socialLinks": {
+        "linkedin": "https://linkedin.com/in/priyanair",
+        "instagram": "https://instagram.com/priya.nair"
+      }
+    },
+    {
+      "id": "4",
+      "firstName": "Marcus",
+      "lastName": "Chen",
+      "phone": "+1 (206) 555-0561",
+      "company": "Cascade Digital",
+      "status": "inactive",
+      "avatar": "https://i.pravatar.cc/150?img=68",
+      "createdAt": "2023-11-08T08:45:00.000Z",
+      "address": {
+        "street": "400 Broad St",
+        "city": "Seattle",
+        "state": "WA",
+        "zipCode": "98109",
+        "country": "USA"
+      },
+      "socialLinks": {
+        "linkedin": "https://linkedin.com/in/marcuschen",
+        "twitter": "https://twitter.com/marcuschen",
+        "github": "https://github.com/marcuschen"
+      }
+    },
+    {
+      "id": "5",
+      "firstName": "Elena",
+      "lastName": "Vasquez",
+      "phone": "+1 (512) 555-0283",
+      "company": "Solaris Group",
+      "status": "active",
+      "avatar": "https://i.pravatar.cc/150?img=25",
+      "createdAt": "2024-02-14T16:20:00.000Z",
+      "address": {
+        "street": "100 Congress Ave",
+        "city": "Austin",
+        "state": "TX",
+        "zipCode": "78701",
+        "country": "USA"
+      },
+      "socialLinks": {
+        "linkedin": "https://linkedin.com/in/elenavasquez",
+        "instagram": "https://instagram.com/elena.vasquez",
+        "facebook": "https://facebook.com/elena.vasquez"
+      }
+    },
+    {
+      "id": "6",
+      "firstName": "David",
+      "lastName": "Thornton",
+      "phone": "+1 (617) 555-0918",
+      "company": "Ironclad Partners",
+      "status": "lead",
+      "avatar": "https://i.pravatar.cc/150?img=53",
+      "createdAt": "2024-05-01T10:00:00.000Z",
+      "address": {
+        "street": "1 Financial Center",
+        "city": "Boston",
+        "state": "MA",
+        "zipCode": "02111",
+        "country": "USA"
+      },
+      "socialLinks": {
+        "linkedin": "https://linkedin.com/in/davidthornton",
+        "twitter": "https://twitter.com/davidthornton"
+      }
+    },
+    {
+      "id": "7",
+      "firstName": "Aisha",
+      "lastName": "Rahman",
+      "phone": "+1 (404) 555-0647",
+      "company": "Meridian Consulting",
+      "status": "active",
+      "avatar": "https://i.pravatar.cc/150?img=44",
+      "createdAt": "2024-03-28T13:10:00.000Z",
+      "address": {
+        "street": "55 Ivan Allen Jr Blvd",
+        "city": "Atlanta",
+        "state": "GA",
+        "zipCode": "30308",
+        "country": "USA"
+      },
+      "socialLinks": {
+        "linkedin": "https://linkedin.com/in/aisharahman",
+        "instagram": "https://instagram.com/aisha.rahman"
+      }
+    },
+    {
+      "id": "8",
+      "firstName": "Tom",
+      "lastName": "Eriksson",
+      "phone": "+1 (303) 555-0129",
+      "company": "Alpine Systems",
+      "status": "inactive",
+      "avatar": "https://i.pravatar.cc/150?img=7",
+      "createdAt": "2023-09-15T09:30:00.000Z",
+      "address": {
+        "street": "1700 Lincoln St",
+        "city": "Denver",
+        "state": "CO",
+        "zipCode": "80203",
+        "country": "USA"
+      },
+      "socialLinks": {
+        "linkedin": "https://linkedin.com/in/tomeriksson",
+        "github": "https://github.com/tomeriksson"
+      }
+    },
+    {
+      "id": "9",
+      "firstName": "Natalie",
+      "lastName": "Brooks",
+      "phone": "+1 (305) 555-0756",
+      "company": "Coral Bay Media",
+      "status": "active",
+      "avatar": "https://i.pravatar.cc/150?img=38",
+      "createdAt": "2024-04-18T15:45:00.000Z",
+      "address": {
+        "street": "200 S Biscayne Blvd",
+        "city": "Miami",
+        "state": "FL",
+        "zipCode": "33131",
+        "country": "USA"
+      },
+      "socialLinks": {
+        "linkedin": "https://linkedin.com/in/nataliebrooks",
+        "twitter": "https://twitter.com/nataliebrooks",
+        "instagram": "https://instagram.com/natalie.brooks"
+      }
+    },
+    {
+      "id": "10",
+      "firstName": "Kevin",
+      "lastName": "Park",
+      "phone": "+1 (213) 555-0432",
+      "company": "Pacific Rim Innovations",
+      "status": "lead",
+      "avatar": "https://i.pravatar.cc/150?img=15",
+      "createdAt": "2024-05-10T11:20:00.000Z",
+      "address": {
+        "street": "633 W 5th St",
+        "city": "Los Angeles",
+        "state": "CA",
+        "zipCode": "90071",
+        "country": "USA"
+      },
+      "socialLinks": {
+        "linkedin": "https://linkedin.com/in/kevinpark",
+        "twitter": "https://twitter.com/kevinpark",
+        "github": "https://github.com/kevinpark"
+      }
+    }
+  ],
+  "email_addresses": [
+    { "id": "e1",  "contactId": "1",  "email": "sarah.mitchell@horizontech.com",    "label": "work",     "isPrimary": true  },
+    { "id": "e2",  "contactId": "1",  "email": "s.mitchell@gmail.com",              "label": "personal", "isPrimary": false },
+    { "id": "e3",  "contactId": "2",  "email": "james.okafor@bluepeak.io",          "label": "work",     "isPrimary": true  },
+    { "id": "e4",  "contactId": "2",  "email": "jamesokafor@outlook.com",           "label": "personal", "isPrimary": false },
+    { "id": "e5",  "contactId": "3",  "email": "priya.nair@nexusanalytics.com",     "label": "work",     "isPrimary": true  },
+    { "id": "e6",  "contactId": "3",  "email": "priya.nair.personal@gmail.com",     "label": "personal", "isPrimary": false },
+    { "id": "e7",  "contactId": "3",  "email": "p.nair@nexus-alt.com",              "label": "other",    "isPrimary": false },
+    { "id": "e8",  "contactId": "4",  "email": "marcus.chen@cascadedigital.com",    "label": "work",     "isPrimary": true  },
+    { "id": "e9",  "contactId": "5",  "email": "elena.vasquez@solarisgroup.com",    "label": "work",     "isPrimary": true  },
+    { "id": "e10", "contactId": "5",  "email": "elena.v@gmail.com",                "label": "personal", "isPrimary": false },
+    { "id": "e11", "contactId": "6",  "email": "d.thornton@ironclad.com",           "label": "work",     "isPrimary": true  },
+    { "id": "e12", "contactId": "7",  "email": "aisha.rahman@meridianconsulting.com","label": "work",    "isPrimary": true  },
+    { "id": "e13", "contactId": "7",  "email": "aisha.r@gmail.com",                "label": "personal", "isPrimary": false },
+    { "id": "e14", "contactId": "8",  "email": "tom.eriksson@alpinesystems.com",    "label": "work",     "isPrimary": true  },
+    { "id": "e15", "contactId": "9",  "email": "natalie.brooks@coralbay.media",     "label": "work",     "isPrimary": true  },
+    { "id": "e16", "contactId": "9",  "email": "nbrooks@gmail.com",                "label": "personal", "isPrimary": false },
+    { "id": "e17", "contactId": "10", "email": "kevin.park@pacificrim.io",          "label": "work",     "isPrimary": true  },
+    { "id": "e18", "contactId": "10", "email": "kpark.personal@gmail.com",         "label": "personal", "isPrimary": false }
+  ]
+}

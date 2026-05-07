@@ -1,0 +1,5 @@
+{
+  "/api/v1/contacts/:contactId/email_addresses": "/email_addresses?contactId=:contactId",
+  "/api/v1/contacts": "/contacts",
+  "/api/v1/contacts/:id": "/contacts/:id"
+}

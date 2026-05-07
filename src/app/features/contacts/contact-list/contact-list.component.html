@@ -1,0 +1,123 @@
+<!-- Contact List Panel — matches Figma design -->
+<aside class="contact-list">
+
+  <!-- Header: hamburger + title -->
+  <div class="contact-list__header">
+    <div class="header-left">
+      <button class="icon-btn" aria-label="Menu" title="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <h1 class="header-title">Contacts</h1>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="contact-list__search">
+    <p class="search-label">Search for a contact</p>
+    <div class="search-input-wrapper">
+      <input
+        type="search"
+        class="search-input"
+        placeholder="Name, email or phone number"
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearchChange($event)"
+        aria-label="Search contacts by name, email or phone number"
+      />
+      <button class="search-btn" aria-label="Search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <!-- Error State -->
+  <div class="contact-list__error" *ngIf="hasError && !isLoading" role="alert">
+    <p>Failed to load contacts.</p>
+    <button class="btn-retry" (click)="retry()">Try again</button>
+  </div>
+
+  <!-- Empty State -->
+  <div class="contact-list__empty" *ngIf="!isLoading && !hasError && filteredContacts.length === 0">
+    <p>No contacts found.</p>
+  </div>
+
+  <!-- Contact Items -->
+  <ul class="contact-list__items" role="list" *ngIf="!isLoading && !hasError">
+    <li
+      *ngFor="let contact of filteredContacts; trackBy: trackById"
+      class="contact-item"
+      [class.contact-item--active]="contact.id === selectedContactId"
+      (click)="selectContact(contact)"
+      (keydown.enter)="selectContact(contact)"
+      (keydown.space)="selectContact(contact)"
+      tabindex="0"
+      role="button"
+      [attr.aria-pressed]="contact.id === selectedContactId"
+      [attr.aria-label]="contact.firstName + ' ' + contact.lastName"
+    >
+      <!-- Avatar with online status dot -->
+      <div class="contact-item__avatar-wrap">
+        <div class="contact-item__avatar">
+          <img
+            *ngIf="contact.avatar; else initialsAvatar"
+            [src]="contact.avatar"
+            [alt]="contact.firstName + ' ' + contact.lastName"
+            class="avatar-img"
+            loading="lazy"
+          />
+          <ng-template #initialsAvatar>
+            <span class="avatar-initials" aria-hidden="true">
+              {{ contact.firstName | initials: contact.lastName }}
+            </span>
+          </ng-template>
+        </div>
+        <!-- Online dot — shown only for active contacts -->
+        <span
+          class="status-dot"
+          [class.status-dot--active]="contact.status === 'active'"
+          [class.status-dot--lead]="contact.status === 'lead'"
+          [attr.aria-label]="contact.status"
+        ></span>
+      </div>
+
+      <!-- Name + job title -->
+      <div class="contact-item__info">
+        <span class="contact-item__name">
+          {{ contact.firstName }} {{ contact.lastName }}
+        </span>
+        <span class="contact-item__role">{{ contact.company }}</span>
+      </div>
+
+      <!-- Action icons — visible on hover or active -->
+      <div class="contact-item__actions" (click)="$event.stopPropagation()">
+        <button class="action-btn" [attr.aria-label]="'Message ' + contact.firstName" title="Message">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
+        <button class="action-btn" [attr.aria-label]="'Call ' + contact.firstName" title="Call">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </button>
+        <button class="action-btn" [attr.aria-label]="'More options for ' + contact.firstName" title="More">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5" r="1"></circle>
+            <circle cx="12" cy="12" r="1"></circle>
+            <circle cx="12" cy="19" r="1"></circle>
+          </svg>
+        </button>
+      </div>
+    </li>
+  </ul>
+
+</aside>
